@@ -1,0 +1,22 @@
+# eztunes with Docker Compose. Copy this file, fill in .env, then start it:
+#
+#   cp compose.example.yml compose.yml
+#   cp backend/.env.example .env    (then fill it in)
+#   docker compose up -d
+#
+# It works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load
+# balancer) or none: point the proxy at port 5000. README, "Run behind a
+# reverse proxy", covers HTTPS and client IPs.
+services:
+  eztunes:
+    image: ghcr.io/c4lyp5o/eztunes:latest
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./eztunes-data:/data
+    # eztunes refuses to start without EZTUNES_API_TOKEN, EZTUNES_SESSION_SECRET,
+    # EZTUNES_INTERNAL_TOKEN and AUDD_API_TOKEN in .env.
