@@ -4,6 +4,11 @@ All notable changes to eztunes are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-06
+
+### Changed
+- Dependencies updated to their latest releases, with Biome 2.6.10 as the linter.
+
 ## [1.0.1] - 2026-11-22
 
 ### Changed
