@@ -7,6 +7,6 @@
 	"dependencies": {
 		"archiver": "^8.0.0",
 		"deadslog": "^2.0.0",
-		"youtube-dl-exec": "^3.1.19"
+		"youtube-dl-exec": "^3.1.20"
 	}
 }
