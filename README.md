@@ -20,25 +20,18 @@ progress live over a WebSocket.
 
 ```bash
 git clone git@github.com:c4lyp5o/eztunes.git && cd eztunes
-cp backend/.env.example .env   # fill in the four secrets - see below
-docker compose up -d --build
+cp compose.example.yml compose.yml
+cp backend/.env.example .env
+docker compose up -d
 ```
 
 The app is on `http://localhost:5000`. Open it, paste your
 `EZTUNES_API_TOKEN` into the sign-in screen, and you are in. **Sign out**
 in the top bar clears the session cookie.
 
-### Using the published image
-
-Every push to `master` (and every `v*` tag) is tested and then published
-to GHCR, so you can skip the local build:
-
-```bash
-docker pull ghcr.io/c4lyp5o/eztunes:latest    # or a pinned tag, e.g. :v1.0.0
-docker compose up -d                           # compose.yml already names this image
-```
-
-The image is `linux/amd64` only, and public: no `docker login` needed.
+Fill in the four secrets in `.env` first (see below). The example runs the
+published image, `ghcr.io/c4lyp5o/eztunes:latest`. It is `linux/amd64` only,
+and public: no `docker login` needed.
 
 ### The four required secrets
 
@@ -57,6 +50,14 @@ the splitting still works, but every track comes out named
 `Unknown Track NN` - the product becomes a renaming service.
 
 ---
+
+
+## Run behind a reverse proxy
+
+eztunes works behind any reverse proxy (Traefik, Caddy, nginx, a cloud load balancer) or none. Point the proxy at port 5000 of the container.
+
+- **HTTPS**: set `COOKIE_SECURE=true` when the proxy serves HTTPS, so the session cookie is `Secure`.
+- **Client IP**: nothing to set. eztunes does not use the client address.
 
 ## Running without Docker
 

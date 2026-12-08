@@ -18,3 +18,7 @@ coverage
 
 # The design skill's working output: measurements and screenshots.
 .taste-skill/
+
+# local Docker Compose deployment (from compose.example.yml)
+compose.yml
+eztunes-data/
