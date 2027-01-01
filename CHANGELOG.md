@@ -4,6 +4,8 @@ All notable changes to eztunes are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [1.0.4] - 2027-01-01
+
 ### Changed
 - Dependencies updated.
 
