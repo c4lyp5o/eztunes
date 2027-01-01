@@ -1,7 +1,7 @@
 {
 	"name": "eztunes",
 	"type": "module",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"license": "MIT",
 	"private": true,
 	"scripts": {
@@ -27,7 +27,7 @@
 		"lint:fix": "biome lint --write ."
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.10",
+		"@biomejs/biome": "2.6.12",
 		"concurrently": "^10.1.0"
 	}
 }
